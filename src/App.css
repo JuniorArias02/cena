@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.glass-card {
+  /* Base styles */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 50px;
+  max-width: 500px;
+  width: 85%;
+  animation: card-entry 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.3s ease;
+  position: relative;
+  /* For close button positioning */
+}
+
+.modal-card {
+  background: rgba(255, 255, 255, 0.95);
+  /* High opacity white */
+}
+
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #888;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: #333;
+}
+
+.reopen-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, background 0.2s;
+  z-index: 10;
+}
+
+.reopen-button:hover {
+  transform: scale(1.1);
+  background: white;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.3);
+}
+
+.card-text {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  /* Suggesting a nicer font if available, fallback to Segoe UI */
+  line-height: 1.5;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.highlight {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  color: #4a69bd;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+@keyframes card-entry {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

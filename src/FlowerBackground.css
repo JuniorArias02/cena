@@ -1,0 +1,55 @@
+.flower-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    background: linear-gradient(to bottom, #e6f0ff, #f0e6ff);
+    /* Light blue to light purple gradient */
+    pointer-events: none;
+    perspective: 1000px;
+    /* For 3D parallax effects if needed */
+}
+
+.flower {
+    position: absolute;
+    /* Initial state for entry animation */
+    transform-origin: bottom center;
+    will-change: transform;
+}
+
+/* Animation classes applied by React */
+.flower-animate {
+    /* grow-in runs once, float runs infinitely */
+    animation:
+        grow-in 1.5s ease-out forwards,
+        float 6s ease-in-out infinite;
+}
+
+@keyframes grow-in {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg) scale(1.05);
+    }
+}
+
+/* Add more specific animations for variety if needed, or handle in JS */
